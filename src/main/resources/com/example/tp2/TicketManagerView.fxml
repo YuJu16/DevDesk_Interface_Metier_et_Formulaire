@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.tp2.TicketManagerController">
+    <left>
+        <VBox spacing="12" styleClass="form-panel">
+            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+            <Label text="Gestionnaire de tickets support" styleClass="page-title"/>
+            <GridPane hgap="10" vgap="10">
+                <Label text="Titre :"       GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="titleField"       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Client :"      GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="customerField"    GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Priorité :"    GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="priorityBox"       GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="Date :"        GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="datePicker"      GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <Label text="Description :" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextArea fx:id="descriptionArea" prefRowCount="4" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                <Label text="Statut :"      GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="statusBox"         GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                <Label text="Options :"     GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                <CheckBox fx:id="urgentCheck" text="Urgent" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+            </GridPane>
+            <HBox spacing="10">
+                <Button text="Enregistrer"   onAction="#handleSave"/>
+                <Button text="Réinitialiser" onAction="#handleReset"/>
+                <Button text="Précharger"    onAction="#handlePreload"/>
+            </HBox>
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="10">
+            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+            <Label text="Tickets enregistrés"/>
+            <TableView fx:id="ticketTable"/>
+            <Button text="Supprimer la sélection" onAction="#handleDelete"/>
+        </VBox>
+    </center>
+    <bottom>
+        <Label fx:id="feedbackLabel" text="Prêt." styleClass="status-label">
+            <BorderPane.margin><Insets top="10" right="20" bottom="20" left="20"/></BorderPane.margin>
+        </Label>
+    </bottom>
+</BorderPane>
